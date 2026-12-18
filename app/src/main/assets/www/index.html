@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101827">
+<title>Pahadi AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><div class="brand">PAHADI AI</div><div class="sub">Private local chat · Astra optional</div></div>
+  <span id="localBadge" class="badge">Not loaded</span>
+</header>
+<main>
+  <section class="panel">
+    <label for="modelSelect">Local model</label>
+    <select id="modelSelect">
+      <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Llama 3.2 1B (smaller)</option>
+      <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen 2.5 1.5B</option>
+    </select>
+    <button id="loadBtn" class="secondary">Download / load local model</button>
+    <div class="track"><div id="progress"></div></div>
+    <div id="status" class="status">Choose a model and load it. The first download can be large.</div>
+  </section>
+  <section class="panel">
+    <label for="astraEndpoint">Optional Astra private backend URL</label>
+    <input id="astraEndpoint" type="url" placeholder="https://your-private-backend.example">
+    <button id="astraBtn" class="secondary">Use Astra for next message</button>
+    <div id="astraStatus" class="status">Do not paste an API key here. Use a secured private backend.</div>
+  </section>
+  <section id="messages" class="messages"><div class="welcome">Welcome. Load a local model to start chatting. Local inference requires a compatible WebGPU device and free storage.</div></section>
+  <form id="chatForm">
+    <textarea id="prompt" rows="3" placeholder="Message Pahadi AI…" required></textarea>
+    <div class="actions"><button id="clearBtn" type="button" class="secondary">Clear chat</button><button id="sendBtn" type="submit" disabled>Send</button></div>
+  </form>
+  <button id="installBtn" class="secondary hidden">Install app</button>
+  <p class="foot">No subscription is built into this app. Model downloads use internet data; availability depends on your phone's WebGPU support and memory.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
